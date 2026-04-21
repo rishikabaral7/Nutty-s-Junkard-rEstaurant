@@ -1,0 +1,115 @@
+﻿@import "tailwindcss";
+
+:root {
+  --color-primary: #000000;
+  --color-secondary: #c1853b;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, rgba(255, 213, 122, 0.06), transparent 35%), #050405;
+  color: #f8fafc;
+  box-sizing: border-box;
+}
+
+
+
+button,
+a {
+  font-family: inherit;
+}
+
+@layer utilities {
+  .animate-slideup {
+    animation: slide-up 0.9s ease-out both;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+  }
+
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-spacing > * + * {
+    margin-top: 3.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-spacing > * + * {
+      margin-top: 4.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-spacing > * + * {
+      margin-top: 5rem;
+    }
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 1s ease-out forwards;
+}
